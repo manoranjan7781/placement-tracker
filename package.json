@@ -1,0 +1,3 @@
+{"name":"placement-tracker","private":true,
+"scripts":{"postinstall":"npm install --prefix server && npm install --prefix client","setup":"node server/setup.js","dev":"concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"","test":"npm test --prefix server"},
+"devDependencies":{"concurrently":"^9.1.0"}}
