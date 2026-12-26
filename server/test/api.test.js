@@ -10,6 +10,21 @@ test('rejects an empty application', async () => {
   assert.match(res.body.message, /Company is required/);
 });
 
+test('rejects non-object application request bodies', async () => {
+  const invalidBodies = [null, [], 'not an object', 42];
+
+  for (const body of invalidBodies) {
+    const json = JSON.stringify(body);
+    const res = await request(app)
+      .post('/api/applications')
+      .set('Content-Type', 'application/json')
+      .send(json);
+
+    assert.equal(res.status, 400);
+    assert.equal(res.body.message, 'Request body must be a JSON object');
+  }
+});
+
 test('rejects an unknown status and a bad link', async () => {
   const res = await request(app).post('/api/applications').send({ company: 'A', role: 'B', status: 'Nope', link: 'abc' });
   assert.equal(res.status, 400);

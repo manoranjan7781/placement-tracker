@@ -4,7 +4,14 @@ import Application from '../models/Application.js';
 const router = Router();
 const FIELDS = ['company', 'role', 'status', 'deadline', 'link', 'notes'];
 // Accept only known fields from the client
-const pick = (body = {}) => Object.fromEntries(FIELDS.filter((f) => f in body).map((f) => [f, body[f]]));
+const pick = (body) => {
+  if (body === null || typeof body !== 'object' || Array.isArray(body)) {
+    const error = new Error('Request body must be a JSON object');
+    error.status = 400;
+    throw error;
+  }
+  return Object.fromEntries(FIELDS.filter((f) => f in body).map((f) => [f, body[f]]));
+};
 const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const notFound = (res) => res.status(404).json({ message: 'Application not found' });
 
